@@ -1,0 +1,23 @@
+# Development Dockerfile for React app with Vite
+FROM node:18-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Copy package files from root
+COPY package*.json ./
+
+# Install dependencies (including dev dependencies)
+RUN npm ci
+
+# Copy my-app directory
+COPY my-app ./my-app
+
+# Change to my-app directory
+WORKDIR /app/my-app
+
+# Expose port 5173 (Vite default)
+EXPOSE 5173
+
+# Start development server
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"] 
